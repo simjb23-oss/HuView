@@ -1,5 +1,5 @@
 ﻿; 휴뷰 설치 마법사 (Inno Setup 6) — ISCC setup.iss   (한국어 · English · 中文)
-#define Ver "1.2"
+#define Ver "1.3"
 
 [Setup]
 AppId={{3F9A6C1D-72B4-4E58-A1D0-6B5E0C8D4A17}

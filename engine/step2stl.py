@@ -1,7 +1,9 @@
-# step2stl: STEP(STP) -> 바이너리 STL 변환 (휴뷰 3D 추가기능용). 읽기만 하고 네트워크는 쓰지 않는다.
-# 사용: step2stl.exe <입력.stp> <출력.stl> [정밀도(기본 0.1)]
+# step2stl: STEP(STP) · IGES(IGS) -> 바이너리 STL 변환 (휴뷰 3D 추가기능용). 읽기만 하고 네트워크는 쓰지 않는다.
+# 사용: step2stl.exe <입력.stp|.igs> <출력.stl> [정밀도(기본 크기/500)]
+import os
 import sys
 from OCP.STEPControl import STEPControl_Reader
+from OCP.IGESControl import IGESControl_Reader
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
 from OCP.StlAPI import StlAPI_Writer
@@ -11,12 +13,13 @@ from OCP.BRepBndLib import BRepBndLib
 
 def main():
     if len(sys.argv) < 3:
-        print("사용: step2stl <입력.stp> <출력.stl> [정밀도]")
+        print("사용: step2stl <입력.stp|.igs> <출력.stl> [정밀도]")
         return 2
     src, dst = sys.argv[1], sys.argv[2]
-    reader = STEPControl_Reader()
+    iges = os.path.splitext(src)[1].lower() in (".igs", ".iges")
+    reader = IGESControl_Reader() if iges else STEPControl_Reader()
     if reader.ReadFile(src) != IFSelect_RetDone:
-        print("STEP 파일을 읽지 못했습니다")
+        print(("IGES" if iges else "STEP") + " 파일을 읽지 못했습니다")
         return 3
     reader.TransferRoots()
     shape = reader.OneShape()
