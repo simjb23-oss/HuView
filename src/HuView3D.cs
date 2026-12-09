@@ -14,7 +14,7 @@ using System.Windows.Media;
 using System.Windows.Media.Media3D;
 
 [assembly: AssemblyTitle("HuView3D")]
-[assembly: AssemblyVersion("1.3.0.0")]
+[assembly: AssemblyVersion("1.3.1.0")]
 [assembly: AssemblyCompany("Hurom")]
 
 public class App3D : Application
@@ -163,7 +163,7 @@ public class Viewer3D : Window
         if (!File.Exists(eng))
         {
             L.Show(this, "STEP(STP) · IGES(IGS)를 열려면 변환 엔진 step2stl.exe 가 필요합니다.\n\n" +
-                "사내 배포 폴더에서 받아 HuView3D.exe 와 같은 폴더에 넣으세요.\n(대신 STL 로 내보낸 파일은 바로 열립니다)",
+                "휴뷰를 다시 설치하면 engine 폴더에 함께 들어갑니다.\n(대신 STL 로 내보낸 파일은 바로 열립니다)",
                 "휴뷰 3D", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
         }

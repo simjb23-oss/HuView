@@ -1,0 +1,23 @@
+휴뷰 (HuView) — 오픈소스 정보 / Open-source notices
+
+휴뷰 · 휴뷰 3D(HuView.exe, HuView3D.exe)는 휴롬이 직접 만든 코드입니다(.NET Framework WPF 만 사용).
+STEP · IGES 파일을 여는 변환 엔진 engine\step2stl.exe 는 아래 오픈소스를 씁니다. 각 원문은 licenses 폴더에 있습니다.
+
+1. Open CASCADE Technology (OCCT) 8.0 — GNU LGPL 2.1 + Open CASCADE exception 1.0
+   - 위치: engine\_internal\cadquery_ocp.libs\TK*.dll (OCCT 라이브러리)
+   - 원문: licenses\OpenCascade_LGPL-2.1.txt, licenses\OpenCascade_LGPL_Exception.txt
+   - 소스: https://github.com/Open-Cascade-SAS/OCCT
+   - LGPL 에 따라 이 DLL 들은 한 파일로 묶지 않고 폴더(engine\_internal)에 그대로 두었습니다.
+     같은 판(ABI 호환)의 OCCT DLL 로 바꿔 끼워 쓸 수 있습니다. 바꾸고 싶으면 같은 이름의 파일을 덮어쓰면 됩니다.
+2. cadquery-ocp 8.0.1.1.0 (OCCT 의 파이썬 연결) — Apache License 2.0
+   - 원문: licenses\cadquery-ocp_Apache-2.0.txt · 소스: https://github.com/CadQuery/OCP
+3. VTK 9.6.2 (OCCT 가 함께 불러오는 라이브러리, engine\_internal\vtk.libs) — BSD 3-Clause
+   - 원문: licenses\VTK_BSD-3.txt · 소스: https://vtk.org
+4. 그 밖에 cadquery_ocp.libs 에 함께 든 라이브러리: FreeImage(FreeImage Public License), OpenEXR · Imath(BSD-3),
+   libpng(libpng License), zlib(zlib License), libjpeg(IJG), libtiff(libtiff License), libwebp(BSD-3), lcms2(MIT),
+   OpenJPEG(BSD-2), freetype(FreeType License), liblzma(퍼블릭 도메인/0BSD), zstd(BSD-3), libdeflate(MIT), Lerc(Apache-2.0),
+   LibRaw(LGPL 2.1 / CDDL), OpenJPH(BSD-2), Microsoft Visual C++ 런타임(재배포 허용 파일)
+5. Python 3.11 — PSF License (licenses\Python_PSF.txt)
+6. PyInstaller 6.22 부트로더 — GPL 2 + 부트로더 예외(만든 프로그램에는 GPL 이 미치지 않음) (licenses\PyInstaller_COPYING.txt)
+
+휴롬이 만든 부분의 소스: https://github.com/simjb23-oss/HuView

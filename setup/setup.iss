@@ -1,5 +1,5 @@
 ﻿; 휴뷰 설치 마법사 (Inno Setup 6) — ISCC setup.iss   (한국어 · English · 中文)
-#define Ver "1.3"
+#define Ver "1.3.1"
 
 [Setup]
 AppId={{3F9A6C1D-72B4-4E58-A1D0-6B5E0C8D4A17}
@@ -47,7 +47,13 @@ Name: "desktopicon"; Description: "{cm:TaskDesktop}"
 [Files]
 Source: "..\HuView.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\HuView3D.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "..\step2stl.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\engine\dist\step2stl\*"; DestDir: "{app}\engine"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "..\오픈소스 정보.txt"; DestDir: "{app}"; Flags: ignoreversion
+Source: "..\licenses\*"; DestDir: "{app}\licenses"; Flags: ignoreversion
+
+[InstallDelete]
+; 1.3 까지 한 파일로 묶었던 옛 변환 엔진을 지운다(지금은 engine 폴더)
+Type: files; Name: "{app}\step2stl.exe"
 
 [Icons]
 Name: "{autoprograms}\{cm:AppTitle}"; Filename: "{app}\HuView.exe"
