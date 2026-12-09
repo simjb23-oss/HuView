@@ -25,6 +25,7 @@ public class HuApp : Application
     public static void Main(string[] args)
     {
         HuApp app = new HuApp();
+        L.Init("auto"); L.Start();
         string file = null; string side = null;
         foreach (string a in args) { if (a == "--right" || a == "--left") side = a; else if (file == null) file = a; }
         app.Run(new Viewer(file, side));
@@ -199,7 +200,7 @@ public class Viewer : Window
         }
         else
         {
-            MessageBox.Show(this, "3D 파일(STP·STEP·STL)은 추가기능 '휴뷰 3D'가 필요합니다.\n\n" +
+            L.Show(this, "3D 파일(STP·STEP·STL)은 추가기능 '휴뷰 3D'가 필요합니다.\n\n" +
                 "사내 배포 폴더에서 HuView3D.exe 를 받아 HuView.exe 와 같은 폴더에 넣으세요.",
                 "추가기능 필요", MessageBoxButton.OK, MessageBoxImage.Information);
         }
@@ -669,7 +670,7 @@ public class Viewer : Window
     void RegisterDefault()
     {
         string exe = Assembly.GetExecutingAssembly().Location;
-        if (MessageBox.Show(this,
+        if (L.Show(this,
             "휴뷰를 사진 기본 프로그램 후보로 등록합니다.\n\n" + exe +
             "\n\n이 파일을 옮기거나 지우면 연결이 끊어집니다. 고정된 폴더에 두었는지 확인하세요.\n계속할까요?",
             "기본 뷰어 설정", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
@@ -679,20 +680,20 @@ public class Viewer : Window
             string cmd = "\"" + exe + "\" \"%1\"";
             using (var k = cu.CreateSubKey(@"Software\Classes\" + ProgId))
             {
-                k.SetValue("", "휴뷰 사진");
+                k.SetValue("", L.T("휴뷰 사진"));
                 using (var i = k.CreateSubKey("DefaultIcon")) i.SetValue("", exe + ",0");
                 using (var c = k.CreateSubKey(@"shell\open\command")) c.SetValue("", cmd);
             }
             using (var k = cu.CreateSubKey(@"Software\Classes\Applications\HuView.exe"))
             {
-                k.SetValue("FriendlyAppName", "휴뷰");
+                k.SetValue("FriendlyAppName", L.T("휴뷰"));
                 using (var c = k.CreateSubKey(@"shell\open\command")) c.SetValue("", cmd);
                 using (var s = k.CreateSubKey("SupportedTypes")) foreach (string x in Exts) s.SetValue(x, "");
             }
             using (var k = cu.CreateSubKey(@"Software\" + AppKey + @"\Capabilities"))
             {
-                k.SetValue("ApplicationName", "휴뷰 HuView");
-                k.SetValue("ApplicationDescription", "휴롬 사내 전용 사진 뷰어");
+                k.SetValue("ApplicationName", L.T("휴뷰 HuView"));
+                k.SetValue("ApplicationDescription", L.T("휴롬 사내 전용 사진 뷰어"));
                 using (var f = k.CreateSubKey("FileAssociations")) foreach (string x in Exts) f.SetValue(x, ProgId);
             }
             using (var k = cu.CreateSubKey(@"Software\RegisteredApplications")) k.SetValue(AppKey, @"Software\" + AppKey + @"\Capabilities");
@@ -706,7 +707,7 @@ public class Viewer : Window
 
     void Unregister()
     {
-        if (MessageBox.Show(this, "휴뷰의 기본 프로그램 등록을 해제합니다. 계속할까요?", "등록 해제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (L.Show(this, "휴뷰의 기본 프로그램 등록을 해제합니다. 계속할까요?", "등록 해제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         try
         {
             Microsoft.Win32.RegistryKey cu = Microsoft.Win32.Registry.CurrentUser;
@@ -724,7 +725,7 @@ public class Viewer : Window
     void PickFile()
     {
         Microsoft.Win32.OpenFileDialog dlg = new Microsoft.Win32.OpenFileDialog();
-        dlg.Filter = "사진|" + string.Join(";", Exts.Select(x => "*" + x)) + "|모든 파일|*.*";
+        dlg.Filter = L.T("사진|") + string.Join(";", Exts.Select(x => "*" + x)) + "|모든 파일|*.*";
         if (dlg.ShowDialog() == true) Open(dlg.FileName);
     }
 
@@ -743,7 +744,7 @@ public class Viewer : Window
     void DeleteCurrent()
     {
         if (current == null) return;
-        if (MessageBox.Show(this, Path.GetFileName(current) + "\n\n휴지통으로 보낼까요?", "삭제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
+        if (L.Show(this, Path.GetFileName(current) + "\n\n휴지통으로 보낼까요?", "삭제", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes) return;
         try
         {
             string gone = current;

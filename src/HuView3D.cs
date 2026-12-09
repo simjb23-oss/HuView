@@ -21,7 +21,9 @@ public class App3D : Application
     [STAThread]
     public static void Main(string[] args)
     {
-        new App3D().Run(new Viewer3D(args.Length > 0 ? args[0] : null));
+        App3D app = new App3D();
+        L.Init("auto"); L.Start();
+        app.Run(new Viewer3D(args.Length > 0 ? args[0] : null));
     }
 }
 
@@ -140,7 +142,7 @@ public class Viewer3D : Window
         if (!File.Exists(eng)) eng = Path.Combine(dir, "engine", "step2stl.exe");
         if (!File.Exists(eng))
         {
-            MessageBox.Show(this, "STEP(STP)를 열려면 변환 엔진 step2stl.exe 가 필요합니다.\n\n" +
+            L.Show(this, "STEP(STP)를 열려면 변환 엔진 step2stl.exe 가 필요합니다.\n\n" +
                 "사내 배포 폴더에서 받아 HuView3D.exe 와 같은 폴더에 넣으세요.\n(대신 STL 로 내보낸 파일은 바로 열립니다)",
                 "휴뷰 3D", MessageBoxButton.OK, MessageBoxImage.Information);
             return;
